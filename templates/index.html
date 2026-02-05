@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kenya Transport Sector Dashboard</title>
+    <title>State Department of Transport Analytics Platform</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for("static", filename="favicon.ico") }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for("static", filename="favicon-16x16.png") }}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for("static", filename="favicon-32x32.png") }}" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for("static", filename="apple-touch-icon.png") }}" />
+
+    <!-- Android / PWA -->
+    <link rel="manifest" href="{{ url_for("static", filename="site.webmanifest") }}" />
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for("static", filename="android-chrome-192x192.png") }}" />
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for("static", filename="android-chrome-512x512.png") }}" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -653,7 +665,11 @@
             border-radius: 12px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
-        
+        .logo-img {
+            height: 40px;      /* adjust to taste */
+            width: auto;
+            display: block;
+        }
         .error-icon {
             font-size: 3.5rem;
             color: var(--danger-color);
@@ -917,10 +933,10 @@
             <div class="header-content">
                 <div class="logo-container">
                     <div class="logo">
-                        <i class="fas fa-truck-moving"></i>
+                        <img src="{{ url_for("static", filename="img/logos/transport_logo.png") }}" alt="Logo" class="logo-img">
                     </div>
                     <div>
-                        <h1>Kenya Transport Sector Dashboard</h1>
+                        <h1>State Department of Transport Analytics Platform</h1>
                         <p class="subtitle">Comprehensive Overview of Transport & Infrastructure Performance</p>
                         <p class="last-updated">Last updated: <span id="lastUpdated">--:--:--</span></p>
                     </div>
@@ -973,7 +989,7 @@
 
     <footer>
         <div class="container">
-            <p>Kenya Transport Sector Dashboard © 2024 | Data sourced from KNBS Economic Survey 2024</p>
+            <p> © Greenworld Big Data Ltd  | Data sourced from KNBS Economic Survey 2024</p>
             <p class="source-info">
                 <strong>Sources:</strong> Kenya National Bureau of Statistics (KNBS) | Kenya Ports Authority (KPA) | Kenya Railways Corporation (KRC) | 
                 Kenya Airports Authority (KAA) | Kenya Civil Aviation Authority (KCAA) | National Transport & Safety Authority (NTSA) | 
@@ -2823,7 +2839,7 @@
                             exportDate: new Date().toISOString(),
                             mode: currentMode,
                             year: currentYear,
-                            source: 'Kenya Transport Sector Dashboard'
+                            source: 'State Department of Transport Analytics Platform'
                         },
                         data: data.data
                     };
